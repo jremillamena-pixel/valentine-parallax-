@@ -1,0 +1,23 @@
+:root{--bg:#0c0912;--border:rgba(255,255,255,.08);--text:#eaf3ff;--accent:#ff3b8d;--accent2:#ff7ab0;--pink:#ff3b8d}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px at 80% -20%,rgba(255,59,141,.22),transparent),radial-gradient(900px at 10% 120%,rgba(255,122,176,.16),transparent),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+.app{display:flex;flex-direction:column;height:100%}
+.header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--border)}
+.title{font-weight:700;letter-spacing:.4px}
+.status{display:flex;gap:14px;font-size:14px;opacity:.9}
+.main{flex:1;display:grid;grid-template-columns:1fr 320px;gap:18px;padding:18px}
+.scene{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));border:1px solid var(--border)}
+.panel{padding:16px;border-radius:14px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));backdrop-filter:blur(10px)}
+.group{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.group label{font-size:13px;opacity:.9}
+.group input[type="range"]{accent-color:var(--accent)}
+.checks{gap:10px}
+.actions{display:flex;gap:10px}
+button{all:unset;padding:10px 12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,59,141,.25),rgba(79,195,247,.18));border:1px solid rgba(255,59,141,.35);color:#eafaff;cursor:pointer;text-align:center}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+.debug{position:absolute;right:24px;bottom:24px;display:none;flex-direction:column;gap:8px}
+.debug.show{display:flex}
+.debug video,.debug canvas{width:240px;height:180px;border-radius:12px;border:1px solid var(--border);background:#000}
+@media (max-width:980px){.main{grid-template-columns:1fr}.panel{order:2}}

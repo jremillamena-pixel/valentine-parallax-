@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Valentine Parallax Room</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title">Valentine Parallax Room</div>
+      <div class="status">
+        <span id="statusText">Not Detected</span>
+        <span id="fps">FPS: 0</span>
+        <span id="coords">X: 0.00 Y: 0.00</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section id="scene-container" class="scene"></section>
+
+      <aside class="panel glass">
+        <div class="group">
+          <label for="sensitivity">Sensitivity</label>
+          <input id="sensitivity" type="range" min="0" max="100" value="50">
+        </div>
+        <div class="group">
+          <label for="depth">Depth</label>
+          <input id="depth" type="range" min="0" max="50" value="25">
+        </div>
+        <div class="group">
+          <label for="smoothing">Smoothing</label>
+          <input id="smoothing" type="range" min="0" max="10" value="6">
+        </div>
+        <div class="group">
+          <label for="gridSize">Grid Size</label>
+          <input id="gridSize" type="range" min="10" max="40" value="24">
+        </div>
+        <div class="group">
+          <label for="layerCount">Layer Count</label>
+          <input id="layerCount" type="range" min="3" max="8" value="5">
+        </div>
+        <div class="group checks">
+          <label><input id="perfMode" type="checkbox"> Performance Mode</label>
+          <label><input id="debugMode" type="checkbox"> Debug Mode</label>
+        </div>
+        <div class="group actions">
+          <button id="startBtn">Start Tracking</button>
+          <button id="stopBtn">Stop</button>
+        </div>
+      </aside>
+    </main>
+
+    <div class="debug">
+      <video id="video" playsinline></video>
+      <canvas id="overlay"></canvas>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
